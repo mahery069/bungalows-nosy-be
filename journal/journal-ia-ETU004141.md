@@ -16,6 +16,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 2| 12h59 | Devin (SWE-2 Flash) | Tester les cas R1, R3 et R4 du jeu d'essai niveau 1 | Gardee | - | 11 cas verifies en ligne de commande, tous conformes | - |
 | 3 | 13h15 | Devin (SWE-2 Flash) | Generer le squelette de Sejour::evaluer (Validation puis Disponibilite) | Modifiee | Code relu et compris avant validation ; la route POST /devis a ete ecrite a la main | 6 cas du niveau 1 via curl : capacite, occupe, fermeture | `6d0d87a` `d727e8e` |
 
+
 ## Bilan personnel (trois à cinq lignes)
 
 1. R1 (dates) et R3 (capacite) ont ete codes a la main, sans IA.
