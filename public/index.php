@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Sejour;
 use Bungalows\Reservation;
 use Bungalows\Disponibilite;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -95,7 +96,10 @@ Flight::route('POST /prochaine-arrivee', function () {
     page(['message' => $message, 'saisie' => ['id_bungalow' => $idBungalow, 'nb_nuits' => $nbNuits, 'date_debut' => $dateDebut]]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function (string $id) {
+    $resultat = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+    page(['message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['texte']]]);
+});
+
 
 Flight::start();
