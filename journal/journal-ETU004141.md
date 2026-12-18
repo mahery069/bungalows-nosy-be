@@ -12,7 +12,8 @@
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 12h44 | 1 | Controle des dates (R1) | `163639f` | `2027-02-30` refusee, depart = arrivee refuse | Un refus de date invalide seul s'affiche |
 | 2 | 18/12 12h52 | 1 | Controle de capacite (R3) | `5915ec9` | Ylang 2 adultes + 1 enfant : refuse ; bungalow inexistant : refuse | 2 enfants = 1 place (arrondi superieur) |
-| 3 | | | | | | |
+| 3 | 18/12 13h03 | 1 | Controle de duree et d'adulte (R4) | `0414a46` | 30 nuits acceptees, 31 refusees, 0 adulte refuse | Les refus de duree et d'adulte se cumulent |
+| 4 | 18/12 13h16 | 1 | Sejour::evaluer et route POST /devis | `6d0d87a` `d727e8e` | 6 cas du niveau 1 via curl : capacite, occupe, fermeture, libre | La dispo n'est controlee que si la demande est valide |
 
 ## Relectures croisées
 
