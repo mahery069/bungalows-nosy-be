@@ -14,6 +14,9 @@
 | 2 | 18/12 12h52 | 1 | Controle de capacite (R3) | `5915ec9` | Ylang 2 adultes + 1 enfant : refuse ; bungalow inexistant : refuse | 2 enfants = 1 place (arrondi superieur) |
 | 3 | 18/12 13h03 | 1 | Controle de duree et d'adulte (R4) | `0414a46` | 30 nuits acceptees, 31 refusees, 0 adulte refuse | Les refus de duree et d'adulte se cumulent |
 | 4 | 18/12 13h16 | 1 | Sejour::evaluer et route POST /devis | `6d0d87a` `d727e8e` | 6 cas du niveau 1 via curl : capacite, occupe, fermeture, libre | La dispo n'est controlee que si la demande est valide |
+| 5 | 18/12 13h37 | 2 | Coefficient de saison (R5) | `0b8e87a` | 12 bornes testees : 15 juillet, 15 sept, 15 dec, 5 jan, 1er mai | Code fait a la main ; la saison ne depend pas de l'annee (comparaison MM-JJ) |
+| 6 | 18/12 13h48 | 2 | Prix d'une nuit, week-end, detail nuit par nuit (R6) | `59c647f` `833918f` | 3 prix du sujet + 5 sous-totaux (A, B, E, F, H) tous exacts | Arrondi en entiers : intdiv(... + 5000, 10000) |
+| 7 | 18/12 14h05 | 2 | Periode de Noel, haute saison, sejour minimal (R7) | `402ad37` `a4ef942` `b0b3f2b` | 5 cas : 24-27 dec = 5, 14-16 juil = 3, 20-23 dec = 3, fevrier = 1 | Code fait a la main, sans IA ; l'exigence la plus forte s'applique |
 
 ## Relectures croisées
 
