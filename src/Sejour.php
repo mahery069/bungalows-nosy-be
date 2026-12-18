@@ -12,11 +12,7 @@ use Bungalows\Devis;
 /** Sejour : enchaine Validation, Disponibilite, sejour minimal, Devis. */
 final class Sejour
 {
-    /**
-     * Évalue une demande de séjour.
-     *
-     * @return array ['erreurs' => [], 'lignes' => [], 'detail' => [], 'reservable' => bool]
-     */
+  
     public static function evaluer(PDO $db, array $demande, string $jour): array
     {
         // 1. Récupérer le bungalow
@@ -26,20 +22,24 @@ final class Sejour
 
         // 2. Validation (R1, R3, R4)
         $erreurs = Validation::verifier($demande, $bungalow, $jour);
-        if (!empty($erreurs)) {
-            return ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
-        }
+        $valide = $erreurs === [];
 
-        // 3. Disponibilité (R2)
-        if (!Disponibilite::estLibre($db, $bungalow['id'], $demande['arrivee'], $demande['depart'])) {
-            return ['erreurs' => ['Bungalow occupé sur ces dates'], 'lignes' => [], 'detail' => [], 'reservable' => false];
-        }
+        if ($valide && $bungalow !== null) {
+            // R7 : sejour minimal
+            $minimum = Saisons::sejourMinimal($demande['arrivee'], $demande['depart']);
+            $nuits = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+            if ($nuits < $minimum) {
+                $erreurs[] = sprintf(
+                    'Sejour trop court : %d nuit(s) minimum pour ces dates, %d demandee(s).',
+                    $minimum,
+                    $nuits
+                );
+            }
 
-        // 4. Séjour minimal (R7) - utilise Saisons::sejourMinimal
-        $sejourMin = Saisons::sejourMinimal($demande['arrivee'], $demande['depart']);
-        $nbNuits = count(Saisons::detailNuits($bungalow['prix_base'], $demande['arrivee'], $demande['depart']));
-        if ($nbNuits < $sejourMin) {
-            return ['erreurs' => ["Séjour minimal de $sejourMin nuit(s) requis"], 'lignes' => [], 'detail' => [], 'reservable' => false];
+            // R2 : disponibilite
+            if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $demande['arrivee'], $demande['depart'])) {
+                $erreurs[] = 'Ce bungalow est occupe sur ces dates.';
+            }
         }
 
         // 5. Devis (R8-R12)

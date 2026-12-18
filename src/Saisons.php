@@ -3,81 +3,101 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
-use Bungalows\Dates;
 
-/**
- * STUB TEMPORAIRE pour développer Devis en parallèle.
- * À remplacer par la vraie implémentation de Personne A (R5, R6, R7).
- */
 final class Saisons
 {
-    /** Coefficient de saison : 100 (basse), 120 (moyenne), 150 (haute). */
+    public const HAUTE = 150;
+    public const MOYENNE = 120;
+    public const BASSE = 100;
+        public const SANS_MAJORATION = 100;
+    public const MAJORATION_WEEKEND = 120;
+        public const MIN_NOEL = 5;
+    public const MIN_HAUTE = 3;
+    public const MIN_STANDARD = 1;
+
+  
     public static function coefficient(string $nuit): int
     {
-        $m = (int) substr($nuit, 5, 2);
-        $d = (int) substr($nuit, 8, 2);
+        $md = substr($nuit, 5); // 'MM-JJ' 
 
-        // Haute : 15 juil - 15 sept, 15 déc - 5 janv
-        if (($m === 7 && $d >= 15) || ($m === 8) || ($m === 9 && $d <= 15)) return 150;
-        if (($m === 12 && $d >= 15) || ($m === 1 && $d <= 5)) return 150;
+        // Haute  15 juillet au 15 septembre 15 decembre au 5 janvier (autour du 31 decembre)
+        if (($md >= '07-15' && $md <= '09-15') || $md >= '12-15' || $md <= '01-05') {
+            return self::HAUTE;
+        }
 
-        // Moyenne : 1 mai - 14 juil, 16 sept - 30 nov
-        if (($m === 5) || ($m === 6) || ($m === 7 && $d <= 14)) return 120;
-        if (($m === 9 && $d >= 16) || ($m === 10) || ($m === 11)) return 120;
+        // Moyenne  1er mai au 14 juillet 16 septembre au 30 novembre
+        if (($md >= '05-01' && $md <= '07-14') || ($md >= '09-16' && $md <= '11-30')) {
+            return self::MOYENNE;
+        }
 
-        // Basse : reste
-        return 100;
+        // Basse  le reste 6 janvier au 30 avril, 1er au 14 decembre
+        return self::BASSE;
     }
 
+    // Vrai si la nuit est de haute saison
     public static function estHaute(string $nuit): bool
     {
-        return self::coefficient($nuit) === 150;
+        return self::coefficient($nuit) === self::HAUTE;
     }
 
-    /** Prix d'une nuit : base * saison% * week-end% / 10000, arrondi. */
+
+
+
+    public static function estWeekend(string $nuit): bool
+    {
+        $jour = (int) Dates::lire($nuit)->format('N'); 
+        return $jour === 5 || $jour === 6;
+    }
+
+    // Prixnuit = base x saison% x week-end% / 10 000,
     public static function prixNuit(int $prixBase, string $nuit): int
     {
-        $saison = self::coefficient($nuit);
-        $weekend = self::estWeekend($nuit) ? 120 : 100;
-        return intdiv($prixBase * $saison * $weekend + 5000, 10000);
+        $weekend = self::estWeekend($nuit) ? self::MAJORATION_WEEKEND : self::SANS_MAJORATION;
+        return intdiv($prixBase * self::coefficient($nuit) * $weekend + 5000, 10000);
     }
 
-    /** Détail nuit par nuit : [ [nuit, prix], ... ] */
+
+
+        // Detail liste de paires [nuit, prix]
     public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
     {
-        $nuits = Dates::nuits($arrivee, $depart);
         $detail = [];
-        foreach ($nuits as $n) {
-            $detail[] = [$n, self::prixNuit($prixBase, $n)];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($prixBase, $nuit)];
         }
         return $detail;
     }
 
-    /** Vrai si au moins une nuit du séjour est en haute saison (pour R9). */
+
+//VERFIER NOEL
+    public static function estPeriodeNoel(string $nuit): bool
+    {
+        $md = substr($nuit, 5); // 'MM-JJ'
+        return $md >= '12-24' || $md <= '01-01';
+    }
+
+//VERIFIER si dans une saison 
     public static function contientHauteSaison(string $arrivee, string $depart): bool
     {
-        foreach (Dates::nuits($arrivee, $depart) as $n) {
-            if (self::estHaute($n)) return true;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::estHaute($nuit)) {
+                return true;
+            }
         }
         return false;
     }
 
-    /** Séjour minimal : 5 si 24 déc - 1er janv, 3 si haute saison, sinon 1. */
-    public static function sejourMinimal(string $arrivee, string $depart): int
+
+     public static function sejourMinimal(string $arrivee, string $depart): int
     {
-        foreach (Dates::nuits($arrivee, $depart) as $n) {
-            $m = (int) substr($n, 5, 2);
-            $d = (int) substr($n, 8, 2);
-            // 24 déc - 1er janv inclus
-            if (($m === 12 && $d >= 24) || ($m === 1 && $d <= 1)) return 5;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::estPeriodeNoel($nuit)) {
+                return self::MIN_NOEL;
+            }
         }
-        if (self::contientHauteSaison($arrivee, $depart)) return 3;
-        return 1;
+        return self::contientHauteSaison($arrivee, $depart) ? self::MIN_HAUTE : self::MIN_STANDARD;
     }
 
-    private static function estWeekend(string $nuit): bool
-    {
-        $dt = Dates::lire($nuit);
-        return $dt !== null && in_array((int) $dt->format('N'), [5, 6], true); // ven=5, sam=6
-    }
 }
+
+
