@@ -15,14 +15,19 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 1 | 12h58 | Devin (SWE-2 Flash) | Aide pour ecrire le controle R4 : 30 nuits au plus et au moins un adulte | Modifiee | Messages de refus reformules en francais, insertion dans Validation.php | 30 nuits acceptees, 31 refusees, 0 adulte refuse, refus cumules | - |
 | 2| 12h59 | Devin (SWE-2 Flash) | Tester les cas R1, R3 et R4 du jeu d'essai niveau 1 | Gardee | - | 11 cas verifies en ligne de commande, tous conformes | - |
 | 3 | 13h15 | Devin (SWE-2 Flash) | Generer le squelette de Sejour::evaluer (Validation puis Disponibilite) | Modifiee | Code relu et compris avant validation ; la route POST /devis a ete ecrite a la main | 6 cas du niveau 1 via curl : capacite, occupe, fermeture | `6d0d87a` `d727e8e` |
+| 4 | 13h40 | Claude | Aide pour ecrire prixNuit et detailNuits (R6) : prix d'une nuit, week-end +20 %, arrondi entier | Modifiee | Formules relues et testees sur les exemples du sujet | 3 prix unitaires + 5 sous-totaux (A, B, E, F, H) tous exacts | `59c647f` `833918f` |
+| 5 | 13h58 | Claude | Aide pour ecrire estPeriodeNoel, contientHauteSaison et sejourMinimal (R7) | Modifiee | Logique relue et testee sur les cas limites | 5 cas du sujet conformes (Noel = 5, haute = 3, basse = 1) | `402ad37` `a4ef942` `b0b3f2b` |
+| 6 | 14h20 | Devin (SWE-2 Flash) | Tester l'integration du sejour minimal dans Sejour::evaluer | Gardee | - | 4 cas via curl : 2 refus « sejour trop court », 2 acceptes | `ebe2ba8` |
+| 7 | 15h08 | Claude | Exemple similaire pour une penalite d'annulation a paliers en jours | Modifiee | Exemple adapte a mon cas : j'ai code Annulation::pourcentage et calculer moi-meme | 3 cas du sujet (Rakoto) exacts : 0 %, 30 %, 70 % | `b929f99` `c1e355b` |
+
 
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. R1 (dates) et R3 (capacite) ont ete codes a la main, sans IA.
-2. R4 (duree max 30 nuits, au moins 1 adulte) et le squelette Sejour::evaluer ont ete faits avec l'aide de l'IA ; j'ai relu et compris le code, la route POST /devis a ete ecrite a la main.
+2. R4 (duree max 30 nuits, au moins 1 adulte) et le squelette Sejour::evaluer ont ete faits avec l'aide de l'IA ; R6 et R7 ont ete aides par Claude ; pour R13 j'ai seulement demande un exemple similaire a Claude puis j'ai code moi-meme. La route POST /devis a ete ecrite a la main.
 3. Les tests en ligne de commande m'ont permis de verifier les cas du jeu d'essai sans ouvrir le navigateur.
-4. Je sais expliquer sans aide : R1, R3 et R4 (dates strictes AAAA-MM-JJ, arrivee pas dans le passe, depart strictement apres ; adultes + enfants/2 ; 30 nuits max, au moins 1 adulte), ainsi que la chaine Sejour::evaluer et la route POST /devis.
+4. Je sais expliquer sans aide : R1, R3, R4, R6, R7 et le calcul R13 (dates strictes AAAA-MM-JJ ; adultes + enfants/2 ; 30 nuits max ; prix d'une nuit avec saison et week-end ; sejour minimal ; paliers de penalite d'annulation).
 
 ## Déclaration
 
