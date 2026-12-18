@@ -16,11 +16,40 @@ final class Devis
     private const PCT_10 = 10;
     private const PCT_15 = 15;
 
+    // R9 : fidélité
+    private const PCT_FID_5 = 5;
+    private const PCT_FID_8 = 8;
+    private const SEUIL_FID_5 = 2;
+    private const SEUIL_FID_8 = 5;
+
     /** % remise durée : 0, 10 ou 15. */
     public static function pourcentageDuree(int $nbNuits): int
     {
         if ($nbNuits >= self::SEUIL_15) return self::PCT_15;
         if ($nbNuits >= self::SEUIL_10) return self::PCT_10;
+        return 0;
+    }
+
+    /** Compte les séjours terminés (CONFIRMEE, depart <= jour). Email normalisé. */
+    public static function compterSejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $emailNorm = strtolower(trim($email));
+        $stmt = $db->prepare(
+            'SELECT COUNT(*) FROM reservation
+             WHERE LOWER(TRIM(email)) = :email
+               AND statut = \'CONFIRMEE\'
+               AND depart <= :jour'
+        );
+        $stmt->execute([':email' => $emailNorm, ':jour' => $jour]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /** % fidélité : 0, 5 ou 8. Ne s'applique pas si nuit haute saison. */
+    public static function pourcentageFidelite(int $sejoursTermines, bool $nuitHauteSaison): int
+    {
+        if ($nuitHauteSaison) return 0;
+        if ($sejoursTermines >= self::SEUIL_FID_8) return self::PCT_FID_8;
+        if ($sejoursTermines >= self::SEUIL_FID_5) return self::PCT_FID_5;
         return 0;
     }
 }
