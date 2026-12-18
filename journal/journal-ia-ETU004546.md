@@ -16,6 +16,8 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 3 | 14h15 | Chatgpt  | Formule acompte R12 : 30% du net arrondi au millier supérieur (plafond), max net, net entier si séjour < 7 jours | Modifiée | Correction formule `intdiv(net*30+99999,100000)*1000`, tests cas limites net < 1000 | A..H + cas limites (net 500, 999, 7j exact) OK | `42aca58` |
 | 4 | 15h21 | Claude  | Reservation::enregistrer avec BEGIN IMMEDIATE : re-vérification dispo DANS la transaction, ROLLBACK try/catch/finally, gestion erreurs PDO | Modifiée | Ajout re-check Disponibilite::estLibre après BEGIN IMMEDIATE, distinction erreur dispo vs erreur BD | Double résa bloquée, résa valide OK | `aaf3cf1` |
 | 5 | 15h30 | Claude  | concurrence.php : démontrer race condition réelle, 2 connexions SQLite, sans verrou → double résa, avec BEGIN IMMEDIATE + busy_timeout → 2e bloquée | Gardée | Simulation check-then-insert sans re-vérification (pattern réel), PRAGMA busy_timeout=5000 | (a) 2 réservations créées, (b) 2e refusée SQLITE_BUSY | |
+| 6 | 16h15 | Claude  | Bonus A : Disponibilite::prochaineArriveeLibre — boucle sur 365 jours, réutilise estLibre, route POST /prochaine-arrivee | Gardée | Ajout import Disponibilite dans index.php, test 3 cas (libre, fermé, occupé) | 3 tests : 2026-12-31, 2027-03-08, 2027-06-25 | `41807d5` |
+| 7 | 16h20 | Claude  | Bonus B : trigger SQLite BEFORE INSERT/UPDATE anti-chevauchement, message CHEVAUCHEMENT, démo 2 INSERT + réponse question bonus | Gardée | Création bonus-declencheur.sql complet (2 triggers INSERT/UPDATE, démo, explication complète) | Test 1/3 OK, Test 2 CHEVAUCHEMENT, réponse : NON (complémentaires) | `41807d5` |
 
 ## Bilan personnel (trois à cinq lignes)
 

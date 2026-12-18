@@ -449,8 +449,8 @@ Travail de A en parallele : annulation (R13, R14).
 
 ## Bonus A : prochaine arrivee libre
 
-- [ ] Pour un bungalow, un nombre de nuits et une date de debut, trouver la premiere arrivee avec ces nuits consecutives libres (ou « aucune » dans un horizon d'un an)
-- [ ] Reutiliser `Disponibilite::estLibre`, l'ajouter a la page
+- [x] Pour un bungalow, un nombre de nuits et une date de debut, trouver la premiere arrivee avec ces nuits consecutives libres (ou « aucune » dans un horizon d'un an)
+- [x] Reutiliser `Disponibilite::estLibre`, l'ajouter a la page (route `POST /prochaine-arrivee`, methode `Disponibilite::prochaineArriveeLibre`)
 
 ## Bonus B : declencheur
 
