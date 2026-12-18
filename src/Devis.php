@@ -26,6 +26,10 @@ final class Devis
     private const TAXE_PAR_ADULTE_NUIT = 2000;
     private const TAXE_MAX_NUITS = 7;
 
+    // R12 : acompte
+    private const PCT_ACOMPTE = 30;
+    private const SEUIL_ACOMPTE_NET = 7; // jours avant arrivée
+
     /** % remise durée : 0, 10 ou 15. */
     public static function pourcentageDuree(int $nbNuits): int
     {
@@ -74,5 +78,16 @@ final class Devis
     {
         $nuitsTaxables = min($nbNuits, self::TAXE_MAX_NUITS);
         return $adultes * $nuitsTaxables * self::TAXE_PAR_ADULTE_NUIT;
+    }
+
+    /** R12 : acompte. 30% du net arrondi au millier supérieur, max net. Si arrivée < 7 jours -> net entier. */
+    public static function acompte(int $net, string $arrivee, string $jour): int
+    {
+        $joursAvant = Dates::ecartJours($jour, $arrivee);
+        if ($joursAvant < self::SEUIL_ACOMPTE_NET) {
+            return $net;
+        }
+        $acompte = intdiv($net * self::PCT_ACOMPTE + 99999, 100000) * 1000;
+        return min($net, $acompte);
     }
 }
