@@ -21,6 +21,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 7 | 15h08 | Claude | Exemple similaire pour une penalite d'annulation a paliers en jours | Modifiee | Exemple adapte a mon cas : j'ai code Annulation::pourcentage et calculer moi-meme | 3 cas du sujet (Rakoto) exacts : 0 %, 30 %, 70 % | `b929f99` `c1e355b` |
 | 8 | 15h40 | Devin (SWE-2 Flash) | Correction du calcul R14 : j'avais code les seuils doubles a la main mais j'etais bloque | Modifiee | Seuils 28/14/4 en haute saison via Saisons::estHaute(nuit d'arrivee) ; annuler() (annulation logique + 3 refus) ajoute dans la meme aide | 4 cas haute saison (Vanille aout) + 3 regression Rakoto : tous exacts ; 3 refus verifies | `e43b1d8` |
 | 9 | 15h47 | Devin (SWE-2 Flash) | Aide pour la route POST /annuler/@id | Modifiee | Route courte relue : lit la date du jour, appelle Annulation::annuler, affiche message ok/erreur | curl : annulation #5 acceptee, #3 refusee (deja annulee) | `56da1e5` |
+| 10 | 16h10 | Devin (SWE-2 Flash) | Aide pour le declencheur SQL du bonus : j'avais une petite erreur de logique dans la condition de chevauchement | Modifiee | Condition WHEN corrigee (statut CONFIRMEE + chevauchement strict) ; NOTES.md rempli a la main sans IA | 2 INSERT directs verifies : CHEVAUCHEMENT refuse, sans chevauchement passe | `5f1e45c` |
 
 
 

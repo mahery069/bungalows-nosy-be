@@ -21,6 +21,7 @@
 | 9 | 18/12 14h19 | 2 | Integration : controle du sejour minimal dans Sejour::evaluer | `ebe2ba8` | 4 cas via curl : Vanille 24-27 dec refuse (5 min), 14-16 juil refuse (3 min), 20-23 dec accepte | Le controle R7 suit la validation, avant la dispo |
 | 10 | 18/12 15h20 | 3 | Penalite d'annulation hors haute saison (R13) | `b929f99` `c1e355b` | 3 cas Rakoto exacts : 14 j = 0 %, 7 j = 30 % (136 800), 5 j = 70 % (319 200) | Exemple demande a Claude, code ecrit par moi ; R14 (seuils doubles) a faire |
 | 11 | 18/12 15h48 | 3 | Seuils doubles haute saison (R14), annulation logique, route /annuler | `e43b1d8` `56da1e5` | 4 cas Vanille aout exacts + 3 regression Rakoto ; annulation #3 = 30 %, 3 refus verifies, route curl OK | R14 code a la main puis bloque, correction par l'IA ; jamais de DELETE |
+| 12 | 18/12 16h19 | 3 | Bonus B : declencheur SQL anti-chevauchement | `5f1e45c` | 2 INSERT directs : chevauchement refuse (CHEVAUCHEMENT), sans chevauchement passe | Petite erreur de logique dans le trigger, corrigee avec l'aide de l'IA  |
 
 ## Relectures croisées
 
@@ -28,14 +29,14 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `e30d75e` | Requete unique avec UNION ALL (reservations + fermetures), parametres lies, bornes strictes : correct ; le parametre ignorerId est bien prevu pour la modification de sejour | - |
+| 2 | `7e20c99` | Devis::calculer utilise bien Saisons::detailNuits et contientHauteSaison ; choisirRemise garde la plus forte (egalite -> duree) ; acompte arrondi au millier superieur : correct. Petit point : montantRemise est private alors que le TODO la citait comme methode publique | - |
+| 3 | `dd3d638` | BEGIN IMMEDIATE + re-verification de la dispo dans la transaction + ROLLBACK en cas d'erreur : correct. Remarque : ligne 31 de Reservation.php `$bungalow = $resultat['detail'] ? $demande : null;` est du code mort, ecrase juste apres -> a supprimer. concurrence.php demontre bien (a) et (b) | - |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | `59c0a8c` |
+| 2 | `niveau-2` | `57ca857` |
+| 3 | `niveau-3` | `922b4bb` |
