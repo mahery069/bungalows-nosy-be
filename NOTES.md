@@ -1,6 +1,6 @@
-# Notes du binôme
+# Notes du binome
 
-**Binôme :** TOLOTRY Ny Avo Sedra Niaina (A) et RAKOTONIAINA Harison Mahery(B)
+**Binome :** TOLOTRY Ny Avo Sedra Niaina (A) et RAKOTONIAINA Harison Mahery(B)
 **Groupe / classe :P18 A**
 
 ## Repartition du travail
@@ -58,19 +58,19 @@ Conventions communes : dates en texte `AAAA-MM-JJ` ; montants en entiers (ariary
 | 10 -> 20 janvier | 12 -> 13 janvier | Oui |
 | 10 -> 12 janvier | 10 -> 12 janvier | Oui |
 
-## Cas limites repérés (au moins 5)
+## Cas limites reperes (au moins 5)
 
-| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
+| N | Exigence | Cas limite | Decision prise | Comment verifie |
 |---|---|---|---|---|
 | 1 | R7 | Nuit du 24 decembre et nuit du 1er janvier | `estPeriodeNoel` compare seulement MM-JJ (`>= '12-24'` ou `<= '01-01'`), donc la periode a cheval sur le nouvel an est couverte sans cas special | Tests php : 26 dec -> 2 jan donne min = 5 |
 | 2 | R5 | Nuit du 15 juillet (borne haute saison) | La borne est **incluse** : `'07-15' <= md <= '09-15'` ; le 14 juillet reste en moyenne | Test php : coefficient(2027-07-15) = 150, coefficient(2027-07-14) = 120 |
 | 3 | R4 | Sejour de exactement 30 nuits | `ecartJours > 30` refuse, donc 30 nuits pile est accepte | Test php : 10 fev -> 11 mars 2027 (30 nuits) accepte, 12 mars (31) refuse |
-| 4 | R13 | Annulation le jour de l'arrivee, ou apres l'arrivee mais avant le depart | Les deux donnent 100 % de penalite : « 0 ou 1 jour, ou arrivee depassee » | Table de decision ; a verifier au niveau 3 avec des essais curl |
+| 4 | R13 | Annulation le jour de l'arrivee, ou apres l'arrivee mais avant le depart | Les deux donnent 100 % de penalite : '0 ou 1 jour, ou arrivee depassee' | Table de decision ; a verifier au niveau 3 avec des essais curl |
 | 5 | R2 | Arrivee le jour du depart d'un autre sejour | Pas de chevauchement : le jour de depart n'est pas une nuit. La condition utilise `<` et `>` stricts, jamais `<=` | Essais du niveau 1 : Ylang 16 -> 18 janvier accepte malgre le sejour de Rasoa qui finit le 16 |
 
-## Table de décision de l'annulation
+## Table de decision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+| Jours avant l'arrivee | Hors haute saison | Haute saison |
 |---|---|---|
 | 14 ou plus (28 ou plus) | 0 % | 0 % |
 | 7 a 13 (14 a 27) | 30 % | 30 % |
@@ -79,13 +79,27 @@ Conventions communes : dates en texte `AAAA-MM-JJ` ; montants en entiers (ariary
 
 Regle : `jours = ecartJours(jourAnnulation, arrivee)` ; si la nuit d'arrivee est de haute saison (coefficient 150), les seuils sont doubles.
 
-## Réponses aux questions
+## Reponses aux questions
 
-1. Le chevauchement se teste par : `arrivee_A < depart_B ET depart_A > arrivee_B`. Deux comparaisons strictes suffisent : le premier sejour commence avant la fin du second, et finit apres le debut du second. Une seule nuit commune existe dans ce cas. Les bornes sont strictes car le jour du depart n'est pas une nuit : un depart le jour J et une arrivee le jour J ne se chevauchent pas (10 -> 14 vs 14 -> 16 : `14 > 14` est faux, donc pas de conflit).
-2. 
-5. Une arrivee le 14 juillet est en saison **moyenne** (le 15 juillet commence la haute saison) : a 13 jours avant, le palier est 30 %. Une arrivee le 15 juillet est en **haute saison** : les seuils sont doubles, donc 13 jours tombe dans le palier « 4 a 13 jours » a 70 %. Le pourcentage change parce que seule la nuit d'arrivee compte pour savoir si on applique les seuils doubles.
-6. Un `DELETE` detruirait deux informations : le **statut ANNULEE** (l'historique du sejour, qui ne doit plus bloquer mais rester visible) et les montants de l'annulation (**penalite**, **remboursement**, **date d'annulation**). La gerante ne pourrait plus prouver ce qui s'est passe ni justifier les sommes remises.
+1. Deux sejours se chevauchent quand ils ont au moins une nuit en commun. La condition est : `arrivee_A < depart_B ET depart_A > arrivee_B`. Elle marche pour les 4 cas du tableau : par exemple 10->14 et 14->16 donne `depart_A > arrivee_B` soit `14 > 14` = faux, donc pas de chevauchement. Les comparaisons sont strictes (`<` et `>`, jamais `<=`) parce que le jour du depart n'est pas une nuit : un client qui part le 14 et un autre qui arrive le 14 ne dorment jamais en meme temps dans le bungalow.
+
+2. On accepte une arrivee le jour d'un depart parce que le jour du depart n'est pas une nuit : le premier client part le matin du 14, le second arrive le soir du 14 pour dormir. Exemple de la vie reelle : a l'hotel, une chambre liberee a 11h le jour J peut etre louee pour la nuit du J.
+
+3. 'Non applicable' (R9) veut dire que la remise de fidelite n'existe meme pas : des qu'une nuit est de haute saison, on ne la calcule pas du tout. 'Non cumulable' (R10) veut dire qu'elle est calculee mais on ne l'applique pas parce qu'une autre remise plus forte existe deja : on garde la plus forte. En resume : R9 decide si la remise a le droit d'exister, R10 decide laquelle on garde.
+
+4. La taxe est de 2000 Ar par adulte et par nuit, mais seulement sur les 7 premieres nuits. Pour 14 nuits on compte `min(14, 7) = 7` nuits : 2 adultes x 7 nuits x 2000 Ar = 28 000 Ar. Les nuits au-dela de 7 ne sont pas taxees.
+
+5. Le 14 juillet est encore en saison moyenne, donc les seuils sont les seuils normaux : a 13 jours avant l'arrivee on est dans le palier 7 a 13 jours = 30 %. Le 15 juillet est la premiere nuit de haute saison : les seuils sont doubles, donc 13 jours tombe dans le palier 4 a 13 jours = 70 %. C'est normal que les penalites soient differentes : seule la nuit d'arrivee compte pour savoir si on applique les seuils doubles, et elle change de saison d'un jour a l'autre.
+
+6. Un `DELETE` efface la ligne, donc on perd deux informations : le **statut ANNULEE** (on ne sait plus que la reservation a ete annulee, elle disparait de l'historique) et les **montants de l'annulation** (penalite, remboursement, date d'annulation). La gerante ne pourrait plus prouver ce qui s'est passe ni verifier ce que le client doit encore.
+
+7. Sans verrou, la sequence est : A verifie la dispo (libre), B verifie la dispo (libre aussi, car A n'a pas encore insere), A insere, B insere -> double reservation. Avec `BEGIN IMMEDIATE`, A verrouille la base tout de suite : quand B essaie de commencer sa transaction il est bloque ('database is locked'). Quand A fait COMMIT, B retente : la reservation de A est maintenant CONFIRMEE, donc la disponibilite refuse B. Le verrou empeche les deux clients de passer la verification en meme temps.
+
+
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Symptome : une annulation faite exactement 14 jours avant l'arrivee affichait une penalite de 30 % au lieu de 0 %.
+Cause : dans `pourcentage()` j'avais ecrit `$joursAvant > SEUIL_GRATUIT` au lieu de `>=` ; a exactement 14 jours, le palier gratuit ne s'appliquait pas.
+Correction : remis `>=`, car le seuil du sujet est « 14 jours ou plus » (borne incluse).
+Lecon : tout ce projet tourne autour des bornes (`<` vs `<=`, nuit incluse ou non) ; des que je touche un seuil, je teste la valeur exacte.
