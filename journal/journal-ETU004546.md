@@ -23,12 +23,12 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-
-## Étiquettes de fin de niveau posées par moi
+| 1 | `163639f` `5915ec9` `0414a46` | Validation::verifier retourne tot quand une date est invalide (seul ce refus s'affiche) et cumule les refus de duree, d'adulte et de capacite : conforme. La capacite utilise intdiv(enfants + 1, 2) pour l'arrondi superieur : correct | - |
+| 2 | `0b8e87a` `59c647f` `833918f` `402ad37` `a4ef942` `b0b3f2b` `ebe2ba8` | Saisons::coefficient compare MM-JJ sans tenir compte de l'annee : correct ; prixNuit utilise intdiv(... + 5000, 10000) et les 5 sous-totaux du sujet sont exacts ; sejourMinimal rend l'exigence la plus forte (Noel > haute saison > standard) ; integration dans Sejour::evaluer correcte | - |
+| 3 | `b929f99` `c1e355b` `e43b1d8` `56da1e5` | Annulation::calculer passe Saisons::estHaute(nuit d'arrivee) pour doubler les seuils (R14) : correct ; annuler() fait les 3 refus avant l'UPDATE et ne fait jamais de DELETE. Point d'attention : pas de transaction autour de l'UPDATE, mais c'est un seul UPDATE simple donc acceptable | - |
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | `niveau-1` | `59c0a8c` |
+| 2 | `niveau-2` | `57ca857` |
+| 3 | `niveau-3` | `922b4bb` |
