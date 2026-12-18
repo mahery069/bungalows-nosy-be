@@ -76,6 +76,17 @@ final class Saisons
         return $md >= '12-24' || $md <= '01-01';
     }
 
+//VERIFIER si dans une saison 
+    public static function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::estHaute($nuit)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }
 
 
