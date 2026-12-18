@@ -87,6 +87,17 @@ final class Saisons
         return false;
     }
 
+
+     public static function sejourMinimal(string $arrivee, string $depart): int
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::estPeriodeNoel($nuit)) {
+                return self::MIN_NOEL;
+            }
+        }
+        return self::contientHauteSaison($arrivee, $depart) ? self::MIN_HAUTE : self::MIN_STANDARD;
+    }
+
 }
 
 
