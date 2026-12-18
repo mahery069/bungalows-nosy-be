@@ -9,6 +9,8 @@ final class Saisons
     public const HAUTE = 150;
     public const MOYENNE = 120;
     public const BASSE = 100;
+        public const SANS_MAJORATION = 100;
+    public const MAJORATION_WEEKEND = 120;
 
   
     public static function coefficient(string $nuit): int
@@ -25,14 +27,30 @@ final class Saisons
             return self::MOYENNE;
         }
 
-        // Basse : le reste (6 janvier au 30 avril, 1er au 14 decembre)
+        // Basse  le reste 6 janvier au 30 avril, 1er au 14 decembre
         return self::BASSE;
     }
 
-    /** Vrai si la nuit est de haute saison. */
+    // Vrai si la nuit est de haute saison
     public static function estHaute(string $nuit): bool
     {
         return self::coefficient($nuit) === self::HAUTE;
+    }
+
+
+
+
+    public static function estWeekend(string $nuit): bool
+    {
+        $jour = (int) Dates::lire($nuit)->format('N'); 
+        return $jour === 5 || $jour === 6;
+    }
+
+    // Prixnuit = base x saison% x week-end% / 10 000,
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $weekend = self::estWeekend($nuit) ? self::MAJORATION_WEEKEND : self::SANS_MAJORATION;
+        return intdiv($prixBase * self::coefficient($nuit) * $weekend + 5000, 10000);
     }
 }
 
