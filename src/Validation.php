@@ -31,6 +31,20 @@ final class Validation
         if ($depart <= $arrivee) {
             $erreurs[] = "Le depart doit etre strictement apres l'arrivee.";
         }
+   // R3 capacite 2 ENFANTS
+        if ($bungalow === null) {
+            $erreurs[] = "Ce bungalow n'existe pas.";
+        } else {
+            $places = $demande['adultes'] + intdiv($demande['enfants'] + 1, 2);
+            if ($places > $bungalow['capacite']) {
+                $erreurs[] = sprintf(
+                    "Capacite depassee : %d place(s) necessaire(s), %d disponible(s) dans %s.",
+                    $places,
+                    $bungalow['capacite'],
+                    $bungalow['nom']
+                );
+            }
+        }
 
         return $erreurs;
     }
