@@ -18,6 +18,7 @@
 | 8 | 18/12 15h00 | 2 | Correction affichage Sejour : nbNuits et pourcentages en string, vraie Saisons (A) branchée | `7e20c99` | Vanille 18->31 déc 2026 (13 nuits haute) : sous-total 3 726 000, remise 10%, acompte net entier | "13 Ar" corrigé en "13", prix haute saison 324 000/270 000 OK |
 | 9 | 18/12 15h21 | 3 | Réservation (R15) : transaction BEGIN IMMEDIATE, route POST /reserver, re-vérifications, ROLLBACK | `aaf3cf1` | Vanille 1->15 fév 2027 OK, double résa bloquée | BEGIN IMMEDIATE, COMMIT/ROLLBACK try/catch/finally |
 | 10 | 18/12 15h30 | 3 | Concurrence (R15) : concurrence.php double résa sans verrou vs BEGIN IMMEDIATE, PRAGMA busy_timeout | `dd3d638` | (a) double résa obtenue, (b) refusée | Race condition check-then-insert démontrée |
+| 11 | 18/12 16h15 | Bonus | Bonus A : prochaine arrivée libre — Disponibilite::prochaineArriveeLibre (horizon 1 an, réutilise estLibre) + route POST /prochaine-arrivee | `41807d5` | Bungalow 1/3 nuits→2026-12-31, Bungalow 2/5 nuits→2027-03-08 (fermeture), Bungalow 1/10 nuits→2027-06-25 | Ajout méthode statique + route, tests OK |
 
 ## Relectures croisées
 
