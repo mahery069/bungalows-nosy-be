@@ -52,6 +52,18 @@ final class Saisons
         $weekend = self::estWeekend($nuit) ? self::MAJORATION_WEEKEND : self::SANS_MAJORATION;
         return intdiv($prixBase * self::coefficient($nuit) * $weekend + 5000, 10000);
     }
+
+
+
+        // Detail liste de paires [nuit, prix]
+    public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
+    {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($prixBase, $nuit)];
+        }
+        return $detail;
+    }
 }
 
 
