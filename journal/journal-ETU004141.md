@@ -29,14 +29,14 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `e30d75e` | Requete unique avec UNION ALL (reservations + fermetures), parametres lies, bornes strictes : correct ; le parametre ignorerId est bien prevu pour la modification de sejour | - |
+| 2 | `7e20c99` | Devis::calculer utilise bien Saisons::detailNuits et contientHauteSaison ; choisirRemise garde la plus forte (egalite -> duree) ; acompte arrondi au millier superieur : correct. Petit point : montantRemise est private alors que le TODO la citait comme methode publique | - |
+| 3 | `dd3d638` | BEGIN IMMEDIATE + re-verification de la dispo dans la transaction + ROLLBACK en cas d'erreur : correct. Remarque : ligne 31 de Reservation.php `$bungalow = $resultat['detail'] ? $demande : null;` est du code mort, ecrase juste apres -> a supprimer. concurrence.php demontre bien (a) et (b) | - |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | `59c0a8c` |
+| 2 | `niveau-2` | `57ca857` |
+| 3 | `niveau-3` | `922b4bb` |
