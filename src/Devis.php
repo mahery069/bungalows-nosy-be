@@ -90,4 +90,59 @@ final class Devis
         $acompte = intdiv($net * self::PCT_ACOMPTE + 99999, 100000) * 1000;
         return min($net, $acompte);
     }
+
+    /** Calcule le devis complet. */
+    public static function calculer(PDO $db, array $demande, array $bungalow, string $jour): array
+    {
+        $arrivee = $demande['arrivee'];
+        $depart = $demande['depart'];
+        $adultes = $demande['adultes'];
+        $enfants = $demande['enfants'];
+        $email = $demande['email'];
+        $prixBase = $bungalow['prix_base'];
+
+        // Détail nuit par nuit
+        $detail = Saisons::detailNuits($prixBase, $arrivee, $depart);
+        $nbNuits = count($detail);
+        $sousTotal = array_sum(array_column($detail, 1));
+
+        // Remise durée
+        $pctDuree = self::pourcentageDuree($nbNuits);
+
+        // Remise fidélité
+        $sejoursTermines = self::compterSejoursTermines($db, $email, $jour);
+        $nuitHauteSaison = Saisons::contientHauteSaison($arrivee, $depart);
+        $pctFidelite = self::pourcentageFidelite($sejoursTermines, $nuitHauteSaison);
+
+        // Non-cumul
+        $remiseChoisie = self::choisirRemise($pctDuree, $pctFidelite);
+        $remise = self::montantRemise($sousTotal, $remiseChoisie['pourcentage']);
+
+        // Net, taxe, total, acompte
+        $net = $sousTotal - $remise;
+        $taxe = self::taxe($adultes, $nbNuits);
+        $total = $net + $taxe;
+        $acompte = self::acompte($net, $arrivee, $jour);
+
+        return [
+            'nbNuits' => $nbNuits,
+            'detail' => $detail,
+            'sousTotal' => $sousTotal,
+            'remiseDuree' => $pctDuree,
+            'remiseFidelite' => $pctFidelite,
+            'remiseType' => $remiseChoisie['type'],
+            'remisePourcentage' => $remiseChoisie['pourcentage'],
+            'remiseMontant' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $total,
+            'acompte' => $acompte,
+        ];
+    }
+
+    /** Montant remise en ariary, arrondi au plus proche. */
+    private static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
 }

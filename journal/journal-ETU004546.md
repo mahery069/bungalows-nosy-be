@@ -14,6 +14,7 @@
 | 4 | 18/12 13h56 | 2 | Non-cumul remises (R10) : choisirRemise, plus forte, égalité -> durée | `202c072` | C, D, D2, E, égalité | Type et pourcentage retournés |
 | 5 | 18/12 14h10 | 2 | Taxe de séjour (R11) : 2000 Ar/adulte/nuit, max 7 nuits, enfants exonérés | `73d176d` | A (12 000), B (28 000), D (30 000), F (28 000), H (24 000) | Constantes, min(nbNuits, 7) |
 | 6 | 18/12 14h15 | 2 | Acompte (R12) : 30% net arrondi millier supérieur, max net, net entier si < 7 jours | `42aca58` | A (184 000), B (360 000), D (259 000), D2 (267 000), E (405 000), F (944 000), G (net entier), H (519 000) | Cas limites: net petit, 7 jours exact, 6 jours |
+| 7 | 18/12 14h28 | 2 | Intégration Sejour::evaluer : Validation + Disponibilite + Sejour minimal + Devis | `6a8819a` | 6 tests : valide, capacité, date invalide, passé, occupé, séjour min | Stub Validation pour test autonome |
 
 ## Relectures croisées
 
