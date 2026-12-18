@@ -10,8 +10,8 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 18/12 12h44 | 1 | Controle des dates (R1) | `163639f` | `2027-02-30` refusee, depart = arrivee refuse | Un refus de date invalide seul s'affiche |
+| 2 | 18/12 12h52 | 1 | Controle de capacite (R3) | `5915ec9` | Ylang 2 adultes + 1 enfant : refuse ; bungalow inexistant : refuse | 2 enfants = 1 place (arrondi superieur) |
 | 3 | | | | | | |
 
 ## Relectures croisées

@@ -46,6 +46,17 @@ final class Validation
             }
         }
 
+
+                // R4 : 30 nuits au plus
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = "Le sejour ne peut pas depasser 30 nuits.";
+        }
+
+        // R4 : au moins un adulte
+        if ($demande['adultes'] < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+
         return $erreurs;
     }
 }
