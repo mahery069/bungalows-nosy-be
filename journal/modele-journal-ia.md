@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAKOTONIAINA Harison Mahery
+**Numéro étudiant :** ETU004546
+**Binôme avec :** TOLOTRY Ny Avo Sedra Niaina(ETU004141)
 
 ## Règle
 

@@ -8,7 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 10h45 | 1 | Requête SQL de disponibilité (R2) — réservations CONFIRMEE + fermetures, paramètre ignorerId | `e30d75e` | 7 cas : 4 refus, 3 acceptés | UNION ALL, bornes exclusives départ, statut CONFIRMEE seulement |
+| 1 | 18/12 12h30 | 1 | Requête SQL de disponibilité (R2) — réservations CONFIRMEE + fermetures, paramètre ignorerId | `e30d75e` | 7 cas : 4 refus, 3 acceptés | UNION ALL, bornes exclusives départ, statut CONFIRMEE seulement |
 
 ## Relectures croisées
 
