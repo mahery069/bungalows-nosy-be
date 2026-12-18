@@ -26,5 +26,25 @@ final class Annulation
         return 100;
     }
 
+    /** Penalite en ariary : pourcentage du net, arrondi a l'entier le plus proche (0,5 vers le haut). */
+    public static function montantPenalite(int $net, int $pourcentage): int
+    {
+        return intdiv($net * $pourcentage + 50, 100);
+    }
 
+   
+    public static function calculer(int $net, int $verse, string $arrivee, string $dateAnnulation): array
+    {
+        $jours = Dates::ecartJours($dateAnnulation, $arrivee);
+        $pourcentage = self::pourcentage($jours);
+        $penalite = self::montantPenalite($net, $pourcentage);
+
+        return [
+            'jours' => $jours,
+            'pourcentage' => $pourcentage,
+            'penalite' => $penalite,
+            'remboursement' => max(0, $verse - $penalite),
+            'reste_du' => max(0, $penalite - $verse),
+        ];
+    }
 }
