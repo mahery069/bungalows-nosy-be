@@ -52,4 +52,30 @@ final class Disponibilite
     {
         return self::compterConflits($db, $idBungalow, $arrivee, $depart, $ignorerId) === 0;
     }
+
+    /**
+     * Trouve la première arrivée libre pour un bungalow, un nombre de nuits et une date de début.
+     * Cherche dans un horizon d'un an (365 jours) à partir de $dateDebut.
+     *
+     * @param PDO $db
+     * @param int $idBungalow
+     * @param int $nbNuits  Nombre de nuits consécutives souhaitées
+     * @param string $dateDebut  Date de début de recherche (format AAAA-MM-JJ)
+     * @return string|null  Date d'arrivée trouvée (AAAA-MM-JJ) ou null si aucune dans l'horizon
+     */
+    public static function prochaineArriveeLibre(PDO $db, int $idBungalow, int $nbNuits, string $dateDebut): ?string
+    {
+        $current = $dateDebut;
+        $finHorizon = date('Y-m-d', strtotime($dateDebut . ' + 365 days'));
+
+        while ($current <= $finHorizon) {
+            $depart = date('Y-m-d', strtotime($current . " + $nbNuits days"));
+            if (self::estLibre($db, $idBungalow, $current, $depart)) {
+                return $current;
+            }
+            $current = date('Y-m-d', strtotime($current . ' + 1 day'));
+        }
+
+        return null;
+    }
 }
