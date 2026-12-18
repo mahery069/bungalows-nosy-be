@@ -8,11 +8,7 @@ use PDO;
 /** Enchaine les controles d'une demande de sejour et prepare le resultat pour la vue. */
 final class Sejour
 {
-    /**
-     * Retourne ['erreurs' => [...], 'lignes' => [...], 'detail' => [...], 'reservable' => bool].
-     * Niveau 1 : Validation (R1, R3, R4) puis Disponibilite (R2).
-     * La disponibilite n'est controlee que si la demande est valide.
-     */
+  
     public static function evaluer(PDO $db, array $demande, string $jour): array
     {
         $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
@@ -20,8 +16,21 @@ final class Sejour
         $bungalow = $stmt->fetch() ?: null;
 
         $erreurs = Validation::verifier($demande, $bungalow, $jour);
+        $valide = $erreurs === [];
 
-        if ($erreurs === [] && $bungalow !== null) {
+        if ($valide && $bungalow !== null) {
+            // R7 : sejour minimal
+            $minimum = Saisons::sejourMinimal($demande['arrivee'], $demande['depart']);
+            $nuits = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+            if ($nuits < $minimum) {
+                $erreurs[] = sprintf(
+                    'Sejour trop court : %d nuit(s) minimum pour ces dates, %d demandee(s).',
+                    $minimum,
+                    $nuits
+                );
+            }
+
+            // R2 : disponibilite
             if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $demande['arrivee'], $demande['depart'])) {
                 $erreurs[] = 'Ce bungalow est occupe sur ces dates.';
             }
