@@ -52,4 +52,16 @@ final class Devis
         if ($sejoursTermines >= self::SEUIL_FID_5) return self::PCT_FID_5;
         return 0;
     }
+
+    /** R10 : non-cumul. Choisit la remise la plus forte. Égalité -> durée. */
+    public static function choisirRemise(int $pctDuree, int $pctFidelite): array
+    {
+        if ($pctDuree === 0 && $pctFidelite === 0) {
+            return ['type' => 'aucune', 'pourcentage' => 0];
+        }
+        if ($pctDuree >= $pctFidelite) {
+            return ['type' => 'duree', 'pourcentage' => $pctDuree];
+        }
+        return ['type' => 'fidelite', 'pourcentage' => $pctFidelite];
+    }
 }
