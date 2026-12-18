@@ -22,6 +22,10 @@ final class Devis
     private const SEUIL_FID_5 = 2;
     private const SEUIL_FID_8 = 5;
 
+    // R11 : taxe de séjour
+    private const TAXE_PAR_ADULTE_NUIT = 2000;
+    private const TAXE_MAX_NUITS = 7;
+
     /** % remise durée : 0, 10 ou 15. */
     public static function pourcentageDuree(int $nbNuits): int
     {
@@ -63,5 +67,12 @@ final class Devis
             return ['type' => 'duree', 'pourcentage' => $pctDuree];
         }
         return ['type' => 'fidelite', 'pourcentage' => $pctFidelite];
+    }
+
+    /** R11 : taxe de séjour. 2000 Ar/adulte/nuit, max 7 nuits, enfants exonérés. */
+    public static function taxe(int $adultes, int $nbNuits): int
+    {
+        $nuitsTaxables = min($nbNuits, self::TAXE_MAX_NUITS);
+        return $adultes * $nuitsTaxables * self::TAXE_PAR_ADULTE_NUIT;
     }
 }
