@@ -11,6 +11,9 @@ final class Saisons
     public const BASSE = 100;
         public const SANS_MAJORATION = 100;
     public const MAJORATION_WEEKEND = 120;
+        public const MIN_NOEL = 5;
+    public const MIN_HAUTE = 3;
+    public const MIN_STANDARD = 1;
 
   
     public static function coefficient(string $nuit): int
@@ -64,6 +67,15 @@ final class Saisons
         }
         return $detail;
     }
+
+
+//VERFIER NOEL
+    public static function estPeriodeNoel(string $nuit): bool
+    {
+        $md = substr($nuit, 5); // 'MM-JJ'
+        return $md >= '12-24' || $md <= '01-01';
+    }
+
 }
 
 
