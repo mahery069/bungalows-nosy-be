@@ -7,6 +7,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Sejour;
 use Bungalows\Reservation;
+use Bungalows\Disponibilite;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -75,7 +77,29 @@ Flight::route('POST /reserver', function () {
     page(['saisie' => $demande, 'message' => $message]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /prochaine-arrivee', function () {
+    $d = Flight::request()->data;
+    $idBungalow = (int) $d->id_bungalow;
+    $nbNuits = (int) $d->nb_nuits;
+    $dateDebut = (string) $d->date_debut;
+    $jour = jourDuFormulaire();
+
+    $prochaine = Disponibilite::prochaineArriveeLibre(Base::ouvrir(), $idBungalow, $nbNuits, $dateDebut);
+
+    if ($prochaine) {
+        $depart = date('Y-m-d', strtotime($prochaine . " + $nbNuits days"));
+        $message = ['type' => 'ok', 'texte' => "Prochaine arrivée libre : $prochaine (départ $depart) pour $nbNuits nuit(s)."];
+    } else {
+        $message = ['type' => 'erreur', 'texte' => "Aucune arrivée libre trouvée dans l'année à partir du $dateDebut pour $nbNuits nuit(s)."];
+    }
+
+    page(['message' => $message, 'saisie' => ['id_bungalow' => $idBungalow, 'nb_nuits' => $nbNuits, 'date_debut' => $dateDebut]]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $resultat = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+    page(['message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['texte']]]);
+});
+
 
 Flight::start();
